@@ -95,6 +95,12 @@ config REGULATOR_ARIZONA
 	  Support for the regulators found on Wolfson Arizona class
 	  devices.
 
+config REGULATOR_BERLIN
+	tristate "Marvell Berlin SoC vqmmc regulator"
+	help
+	  This driver provides support for the voltage regulators for vqmmc
+	  on the Marvell Berlin SoC.
+
 config REGULATOR_DA903X
 	tristate "Dialog Semiconductor DA9030/DA9034 regulators"
 	depends on PMIC_DA903X

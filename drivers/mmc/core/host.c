@@ -20,6 +20,7 @@
 #include <linux/leds.h>
 #include <linux/slab.h>
 #include <linux/suspend.h>
+#include <linux/sysfs.h>
 
 #include <linux/mmc/host.h>
 #include <linux/mmc/card.h>
@@ -36,9 +37,24 @@ static void mmc_host_classdev_release(struct device *dev)
 	kfree(host);
 }
 
+static ssize_t rescan_store(struct device *dev, struct device_attribute *attr,
+			    const char *buf, size_t count)
+{
+	struct mmc_host *host = cls_dev_to_mmc_host(dev);
+	mmc_detect_change(host, 0);
+	return count;
+}
+
+struct device_attribute mmc_host_dev_attrs[] = {
+	__ATTR(rescan, S_IWUSR, NULL, rescan_store),
+	__ATTR_NULL,
+
+};
+
 static struct class mmc_host_class = {
 	.name		= "mmc_host",
 	.dev_release	= mmc_host_classdev_release,
+	.dev_attrs	= mmc_host_dev_attrs,
 };
 
 int mmc_register_host_class(void)

@@ -191,7 +191,7 @@ static int sdio_read_cccr(struct mmc_card *card, u32 ocr)
 		if (!card->sw_caps.sd3_bus_mode) {
 			if (speed & SDIO_SPEED_SHS) {
 				card->cccr.high_speed = 1;
-				card->sw_caps.hs_max_dtr = 50000000;
+				card->sw_caps.hs_max_dtr = 150000000;
 			} else {
 				card->cccr.high_speed = 0;
 				card->sw_caps.hs_max_dtr = 25000000;
@@ -373,14 +373,13 @@ static unsigned mmc_sdio_get_max_clock(struct mmc_card *card)
 		 * high-speed, but it seems that 50 MHz is
 		 * mandatory.
 		 */
-		max_dtr = 50000000;
+		max_dtr = 150000000;
 	} else {
 		max_dtr = card->cis.max_dtr;
 	}
 
 	if (card->type == MMC_TYPE_SD_COMBO)
 		max_dtr = min(max_dtr, mmc_sd_get_max_clock(card));
-
 	return max_dtr;
 }
 
